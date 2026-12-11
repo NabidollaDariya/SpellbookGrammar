@@ -1,0 +1,114 @@
+package com.owlquill.spellbookgrammar.data
+
+data class StoryQuestion(val prompt: String, val answer: String, val distractors: List<String>, val explanation: String)
+data class StoryChapter(val id: String, val title: String, val topic: String, val story: String, val rule: String, val example: String, val questions: List<StoryQuestion>)
+object StoryRepository {
+    val chapters = listOf(
+        StoryChapter("chapter_1", "Письмо из академии", "To be", "Сова приносит письмо. Чтобы открыть печать, назови себя и своих новых друзей.", "I am; he/she/it is; you/we/they are. В отрицании добавляем not, в вопросе переносим am/is/are перед подлежащим.", "I am a wizard. — Я волшебник.", listOf(
+            StoryQuestion("I ___ a new student.", "am", listOf("is", "are"), "I am a new student. — I am; he/she/it is; you/we/they are. В отрицании добавляем not, в вопросе переносим am/is/are перед подлежащим."),
+            StoryQuestion("The owl ___ white.", "is", listOf("am", "are"), "The owl is white. — I am; he/she/it is; you/we/they are. В отрицании добавляем not, в вопросе переносим am/is/are перед подлежащим."),
+            StoryQuestion("We ___ ready.", "are", listOf("is", "am"), "We are ready. — I am; he/she/it is; you/we/they are. В отрицании добавляем not, в вопросе переносим am/is/are перед подлежащим."),
+            StoryQuestion("___ she your teacher?", "Is", listOf("Are", "Am"), "Is she your teacher? — I am; he/she/it is; you/we/they are. В отрицании добавляем not, в вопросе переносим am/is/are перед подлежащим."),
+            StoryQuestion("They ___ not at home.", "are", listOf("is", "am"), "They are not at home. — I am; he/she/it is; you/we/they are. В отрицании добавляем not, в вопросе переносим am/is/are перед подлежащим.")
+        )),
+        StoryChapter("chapter_2", "Первый день в замке", "Present Simple", "Ты прибываешь в академию. Смотритель просит описать расписание занятий, чтобы выдать ключ от комнаты.", "Привычки и факты: V1; he/she/it + V-s. Вопросы: do/does + V1; отрицания: do not/does not + V1.", "She reads every evening. — Она читает каждый вечер.", listOf(
+            StoryQuestion("The owl ___ letters every day.", "delivers", listOf("deliver", "delivering"), "The owl delivers letters every day. — Привычки и факты: V1; he/she/it + V-s. Вопросы: do/does + V1; отрицания: do not/does not + V1."),
+            StoryQuestion("We ___ spells on Mondays.", "study", listOf("studies", "studying"), "We study spells on Mondays. — Привычки и факты: V1; he/she/it + V-s. Вопросы: do/does + V1; отрицания: do not/does not + V1."),
+            StoryQuestion("___ he play chess?", "Does", listOf("Do", "Is"), "Does he play chess? — Привычки и факты: V1; he/she/it + V-s. Вопросы: do/does + V1; отрицания: do not/does not + V1."),
+            StoryQuestion("She does not ___ here.", "live", listOf("lives", "living"), "She does not live here. — Привычки и факты: V1; he/she/it + V-s. Вопросы: do/does + V1; отрицания: do not/does not + V1."),
+            StoryQuestion("My friends ___ early every day.", "arrive", listOf("arrives", "arriving"), "My friends arrive early every day. — Привычки и факты: V1; he/she/it + V-s. Вопросы: do/does + V1; отрицания: do not/does not + V1.")
+        )),
+        StoryChapter("chapter_3", "Урок живых заклинаний", "Present Continuous", "В классе оживают перья и книги. Опиши то, что происходит прямо сейчас, чтобы остановить хаос.", "Действие сейчас: am/is/are + V-ing. Вопрос: Am/Is/Are + subject + V-ing?", "The candles are floating. — Свечи парят.", listOf(
+            StoryQuestion("Look! The owl ___ flying.", "is", listOf("are", "am"), "Look! The owl is flying. — Действие сейчас: am/is/are + V-ing. Вопрос: Am/Is/Are + subject + V-ing?"),
+            StoryQuestion("We are ___ a potion now.", "making", listOf("make", "made"), "We are making a potion now. — Действие сейчас: am/is/are + V-ing. Вопрос: Am/Is/Are + subject + V-ing?"),
+            StoryQuestion("I ___ reading now.", "am", listOf("is", "are"), "I am reading now. — Действие сейчас: am/is/are + V-ing. Вопрос: Am/Is/Are + subject + V-ing?"),
+            StoryQuestion("___ they sleeping now?", "Are", listOf("Is", "Am"), "Are they sleeping now? — Действие сейчас: am/is/are + V-ing. Вопрос: Am/Is/Are + subject + V-ing?"),
+            StoryQuestion("She is not ___ now.", "writing", listOf("write", "wrote"), "She is not writing now. — Действие сейчас: am/is/are + V-ing. Вопрос: Am/Is/Are + subject + V-ing?")
+        )),
+        StoryChapter("chapter_4", "Тайна старого дневника", "Past Simple", "В библиотеке найден дневник исчезнувшего мага. Восстанови события прошлого, чтобы прочитать скрытое послание.", "Завершённое прошлое: V2 или V-ed. После did/did not используется V1.", "He found a key yesterday. — Вчера он нашёл ключ.", listOf(
+            StoryQuestion("Yesterday we ___ a map.", "found", listOf("find", "finds"), "Yesterday we found a map. — Завершённое прошлое: V2 или V-ed. После did/did not используется V1."),
+            StoryQuestion("She ___ the door last night.", "opened", listOf("opens", "opening"), "She opened the door last night. — Завершённое прошлое: V2 или V-ed. После did/did not используется V1."),
+            StoryQuestion("Did you ___ the owl?", "see", listOf("saw", "seen"), "Did you see the owl? — Завершённое прошлое: V2 или V-ed. После did/did not используется V1."),
+            StoryQuestion("He did not ___ the key.", "take", listOf("took", "taken"), "He did not take the key. — Завершённое прошлое: V2 или V-ed. После did/did not используется V1."),
+            StoryQuestion("Last week they ___ to the tower.", "went", listOf("go", "gone"), "Last week they went to the tower. — Завершённое прошлое: V2 или V-ed. После did/did not используется V1.")
+        )),
+        StoryChapter("chapter_5", "Ночь в башне", "Past Continuous", "Часы останавливаются. Страж спрашивает, чем ученики занимались в момент исчезновения артефакта.", "Действие в процессе в прошлом: was/were + V-ing. I/he/she/it — was; you/we/they — were.", "I was reading at midnight. — Я читал в полночь.", listOf(
+            StoryQuestion("At 8 pm I ___ reading.", "was", listOf("were", "am"), "At 8 pm I was reading. — Действие в процессе в прошлом: was/were + V-ing. I/he/she/it — was; you/we/they — were."),
+            StoryQuestion("They ___ sleeping when the bell rang.", "were", listOf("was", "are"), "They were sleeping when the bell rang. — Действие в процессе в прошлом: was/were + V-ing. I/he/she/it — was; you/we/they — were."),
+            StoryQuestion("She was ___ when I arrived.", "studying", listOf("study", "studied"), "She was studying when I arrived. — Действие в процессе в прошлом: was/were + V-ing. I/he/she/it — was; you/we/they — were."),
+            StoryQuestion("___ you waiting at noon yesterday?", "Were", listOf("Was", "Are"), "Were you waiting at noon yesterday? — Действие в процессе в прошлом: was/were + V-ing. I/he/she/it — was; you/we/they — were."),
+            StoryQuestion("The cat ___ not sleeping at that moment.", "was", listOf("were", "is"), "The cat was not sleeping at that moment. — Действие в процессе в прошлом: was/were + V-ing. I/he/she/it — was; you/we/they — were.")
+        )),
+        StoryChapter("chapter_6", "Предсказание оракулов", "Future Simple", "Оракул показывает будущую бурю. Сформулируй обещания и прогнозы, чтобы получить защитный амулет.", "Будущее: will + V1; отрицание will not (won’t); вопрос Will + subject + V1?", "I will help you. — Я помогу тебе.", listOf(
+            StoryQuestion("I promise I ___ help you.", "will", listOf("was", "did"), "I promise I will help you. — Будущее: will + V1; отрицание will not (won’t); вопрос Will + subject + V1?"),
+            StoryQuestion("Will she ___ tomorrow?", "come", listOf("comes", "came"), "Will she come tomorrow? — Будущее: will + V1; отрицание will not (won’t); вопрос Will + subject + V1?"),
+            StoryQuestion("They will not ___ late.", "arrive", listOf("arrived", "arriving"), "They will not arrive late. — Будущее: will + V1; отрицание will not (won’t); вопрос Will + subject + V1?"),
+            StoryQuestion("I think it ___ rain tomorrow.", "will", listOf("did", "was"), "I think it will rain tomorrow. — Будущее: will + V1; отрицание will not (won’t); вопрос Will + subject + V1?"),
+            StoryQuestion("___ you help me tomorrow?", "Will", listOf("Was", "Did"), "Will you help me tomorrow? — Будущее: will + V1; отрицание will not (won’t); вопрос Will + subject + V1?")
+        )),
+        StoryChapter("chapter_7", "Зал достижений", "Present Perfect", "На стенах появляются записи о твоих достижениях. Расскажи о полученном опыте, не называя конкретного времени в прошлом.", "have/has + V3. Используется для опыта и результата, связанного с настоящим. He/she/it — has.", "She has lost her key. — Она потеряла ключ (его сейчас нет).", listOf(
+            StoryQuestion("She ___ already finished the task.", "has", listOf("have", "is"), "She has already finished the task. — have/has + V3. Используется для опыта и результата, связанного с настоящим. He/she/it — has."),
+            StoryQuestion("I have never ___ a dragon.", "seen", listOf("saw", "see"), "I have never seen a dragon. — have/has + V3. Используется для опыта и результата, связанного с настоящим. He/she/it — has."),
+            StoryQuestion("___ you ever flown?", "Have", listOf("Has", "Did"), "Have you ever flown? — have/has + V3. Используется для опыта и результата, связанного с настоящим. He/she/it — has."),
+            StoryQuestion("We have just ___ the gate.", "opened", listOf("open", "opening"), "We have just opened the gate. — have/has + V3. Используется для опыта и результата, связанного с настоящим. He/she/it — has."),
+            StoryQuestion("He has not ___ yet.", "arrived", listOf("arrive", "arriving"), "He has not arrived yet. — have/has + V3. Используется для опыта и результата, связанного с настоящим. He/she/it — has.")
+        )),
+        StoryChapter("chapter_8", "Хранилище артефактов", "Articles", "Перед тобой полки с артефактами. Назови новые и уже известные предметы, чтобы найти нужный.", "a/an — один неопределённый исчисляемый предмет; an перед гласным звуком. the — конкретный известный предмет.", "I found a key. The key is gold. — Я нашёл ключ. Этот ключ золотой.", listOf(
+            StoryQuestion("I found ___ old wand.", "an", listOf("a", "many"), "I found an old wand. — a/an — один неопределённый исчисляемый предмет; an перед гласным звуком. the — конкретный известный предмет."),
+            StoryQuestion("She is ___ student.", "a", listOf("an", "many"), "She is a student. — a/an — один неопределённый исчисляемый предмет; an перед гласным звуком. the — конкретный известный предмет."),
+            StoryQuestion("There is a book on the desk. ___ book is mine.", "The", listOf("An", "A"), "There is a book on the desk. The book is mine. — a/an — один неопределённый исчисляемый предмет; an перед гласным звуком. the — конкретный известный предмет."),
+            StoryQuestion("He has ___ umbrella.", "an", listOf("a", "many"), "He has an umbrella. — a/an — один неопределённый исчисляемый предмет; an перед гласным звуком. the — конкретный известный предмет."),
+            StoryQuestion("We saw ___ unicorn for the first time.", "a", listOf("an", "many"), "We saw a unicorn for the first time. — a/an — один неопределённый исчисляемый предмет; an перед гласным звуком. the — конкретный известный предмет.")
+        )),
+        StoryChapter("chapter_9", "Карта подземелий", "Prepositions", "Старинная карта показывает путь к подземелью. Разгадай указания о месте и времени.", "at — точное время; on — дни; in — месяцы и годы. under — под; between — между двумя объектами.", "Meet me at seven. — Встретимся в семь.", listOf(
+            StoryQuestion("The lesson starts ___ 7 o’clock.", "at", listOf("on", "in"), "The lesson starts at 7 o’clock. — at — точное время; on — дни; in — месяцы и годы. under — под; between — между двумя объектами."),
+            StoryQuestion("We meet ___ Monday.", "on", listOf("at", "in"), "We meet on Monday. — at — точное время; on — дни; in — месяцы и годы. under — под; between — между двумя объектами."),
+            StoryQuestion("The festival is ___ July.", "in", listOf("at", "on"), "The festival is in July. — at — точное время; on — дни; in — месяцы и годы. under — под; between — между двумя объектами."),
+            StoryQuestion("The key is below the table, ___ it.", "under", listOf("above", "between"), "The key is below the table, under it. — at — точное время; on — дни; in — месяцы и годы. under — под; between — между двумя объектами."),
+            StoryQuestion("The door is ___ the two statues.", "between", listOf("during", "at"), "The door is between the two statues. — at — точное время; on — дни; in — месяцы и годы. under — под; between — между двумя объектами.")
+        )),
+        StoryChapter("chapter_10", "Закон магической защиты", "Modal Verbs", "Страж ворот объясняет правила безопасности. Докажи, что понимаешь разрешения, обязанности и способности.", "can — способность; must — обязанность; must not — запрет; should — совет. После модального глагола — V1 без to.", "You must wear a cloak. — Ты обязан надеть плащ.", listOf(
+            StoryQuestion("She can ___ very well.", "fly", listOf("flies", "to fly"), "She can fly very well. — can — способность; must — обязанность; must not — запрет; should — совет. После модального глагола — V1 без to."),
+            StoryQuestion("You must not ___ this door.", "open", listOf("opens", "to open"), "You must not open this door. — can — способность; must — обязанность; must not — запрет; should — совет. После модального глагола — V1 без to."),
+            StoryQuestion("For advice: You ___ rest more.", "should", listOf("are", "did"), "For advice: You should rest more. — can — способность; must — обязанность; must not — запрет; should — совет. После модального глагола — V1 без to."),
+            StoryQuestion("___ you swim?", "Can", listOf("Does", "Are"), "Can you swim? — can — способность; must — обязанность; must not — запрет; should — совет. После модального глагола — V1 без to."),
+            StoryQuestion("He must ___ the rules.", "follow", listOf("follows", "following"), "He must follow the rules. — can — способность; must — обязанность; must not — запрет; should — совет. После модального глагола — V1 без to.")
+        )),
+        StoryChapter("chapter_11", "Турнир факультетов", "Comparatives & Superlatives", "Начинается турнир. Сравни скорость метёл и силу заклинаний, чтобы выбрать снаряжение.", "Короткие прилагательные: -er / the -est. Длинные: more / the most. good → better → the best.", "This wand is stronger than that one. — Эта палочка сильнее той.", listOf(
+            StoryQuestion("This tower is ___ than that one.", "taller", listOf("tallest", "tall"), "This tower is taller than that one. — Короткие прилагательные: -er / the -est. Длинные: more / the most. good → better → the best."),
+            StoryQuestion("It is the ___ wand of all.", "strongest", listOf("stronger", "strong"), "It is the strongest wand of all. — Короткие прилагательные: -er / the -est. Длинные: more / the most. good → better → the best."),
+            StoryQuestion("This spell is more ___ than that one.", "difficult", listOf("difficulter", "difficultest"), "This spell is more difficult than that one. — Короткие прилагательные: -er / the -est. Длинные: more / the most. good → better → the best."),
+            StoryQuestion("My result is ___ than yesterday’s.", "better", listOf("best", "good"), "My result is better than yesterday’s. — Короткие прилагательные: -er / the -est. Длинные: more / the most. good → better → the best."),
+            StoryQuestion("She is the ___ student in the class.", "most careful", listOf("more careful", "carefuler"), "She is the most careful student in the class. — Короткие прилагательные: -er / the -est. Длинные: more / the most. good → better → the best.")
+        )),
+        StoryChapter("chapter_12", "Печать портала", "Conditionals", "Тёмная печать преграждает путь. Сформулируй условия, при которых откроется портал, и найди путь к потерянной печати.", "Zero: if + Present Simple, Present Simple (факт). First: if + Present Simple, will + V1 (реальное будущее). Second: if + Past Simple, would + V1 (гипотеза).", "If I find the key, I will open the gate. — Если найду ключ, открою ворота.", listOf(
+            StoryQuestion("If water freezes, it ___ solid.", "becomes", listOf("became", "would become"), "If water freezes, it becomes solid. — Zero: if + Present Simple, Present Simple (факт). First: if + Present Simple, will + V1 (реальное будущее). Second: if + Past Simple, would + V1 (гипотеза)."),
+            StoryQuestion("If I find the key tomorrow, I ___ open the gate.", "will", listOf("would", "did"), "If I find the key tomorrow, I will open the gate. — Zero: if + Present Simple, Present Simple (факт). First: if + Present Simple, will + V1 (реальное будущее). Second: if + Past Simple, would + V1 (гипотеза)."),
+            StoryQuestion("If I had wings, I ___ fly.", "would", listOf("will", "am"), "If I had wings, I would fly. — Zero: if + Present Simple, Present Simple (факт). First: if + Present Simple, will + V1 (реальное будущее). Second: if + Past Simple, would + V1 (гипотеза)."),
+            StoryQuestion("If she studies tonight, she ___ pass tomorrow.", "will", listOf("would", "was"), "If she studies tonight, she will pass tomorrow. — Zero: if + Present Simple, Present Simple (факт). First: if + Present Simple, will + V1 (реальное будущее). Second: if + Past Simple, would + V1 (гипотеза)."),
+            StoryQuestion("If you heat ice, it ___.", "melts", listOf("melted", "melting"), "If you heat ice, it melts. — Zero: if + Present Simple, Present Simple (факт). First: if + Present Simple, will + V1 (реальное будущее). Second: if + Past Simple, would + V1 (гипотеза).")
+        )),
+        StoryChapter("chapter_13", "Зеркало прошлого", "Passive Voice", "Зеркало показывает, как создавались древние артефакты. Опиши действия, не называя того, кто их совершил.", "Passive: be + V3. Present Simple: am/is/are + V3; Past Simple: was/were + V3.", "The gate was opened. — Ворота были открыты.", listOf(
+            StoryQuestion("The letter was ___ yesterday.", "sent", listOf("send", "sending"), "The letter was sent yesterday. — Passive: be + V3. Present Simple: am/is/are + V3; Past Simple: was/were + V3."),
+            StoryQuestion("These books are ___ by students.", "read", listOf("reads", "reading"), "These books are read by students. — Passive: be + V3. Present Simple: am/is/are + V3; Past Simple: was/were + V3."),
+            StoryQuestion("The doors ___ locked last night.", "were", listOf("was", "is"), "The doors were locked last night. — Passive: be + V3. Present Simple: am/is/are + V3; Past Simple: was/were + V3."),
+            StoryQuestion("The potion is ___ every morning.", "made", listOf("make", "making"), "The potion is made every morning. — Passive: be + V3. Present Simple: am/is/are + V3; Past Simple: was/were + V3."),
+            StoryQuestion("The tower was ___ in 1800.", "built", listOf("build", "building"), "The tower was built in 1800. — Passive: be + V3. Present Simple: am/is/are + V3; Past Simple: was/were + V3.")
+        )),
+        StoryChapter("chapter_14", "Послание совы", "Reported Speech", "Сова приносит устное сообщение от наставника. Передай его совет другим ученикам.", "При передаче речи после said в прошлом обычно происходит сдвиг времени: am/is → was, are → were, will → would, can → could. Местоимения меняются по смыслу.", "He said, “I am tired.” → He said he was tired.", listOf(
+            StoryQuestion("He said, “I am tired.” → He said he ___ tired.", "was", listOf("were", "am"), "He said, “I am tired.” → He said he was tired. — При передаче речи после said в прошлом обычно происходит сдвиг времени: am/is → was, are → were, will → would, can → could. Местоимения меняются по смыслу."),
+            StoryQuestion("She said, “I will help.” → She said she ___ help.", "would", listOf("will to", "was"), "She said, “I will help.” → She said she would help. — При передаче речи после said в прошлом обычно происходит сдвиг времени: am/is → was, are → were, will → would, can → could. Местоимения меняются по смыслу."),
+            StoryQuestion("They said, “We are ready.” → They said they ___ ready.", "were", listOf("was", "is"), "They said, “We are ready.” → They said they were ready. — При передаче речи после said в прошлом обычно происходит сдвиг времени: am/is → was, are → were, will → would, can → could. Местоимения меняются по смыслу."),
+            StoryQuestion("He said, “I can swim.” → He said he ___ swim.", "could", listOf("can to", "did to"), "He said, “I can swim.” → He said he could swim. — При передаче речи после said в прошлом обычно происходит сдвиг времени: am/is → was, are → were, will → would, can → could. Местоимения меняются по смыслу."),
+            StoryQuestion("She said, “I like tea.” → She said she ___ tea.", "liked", listOf("like", "liking"), "She said, “I like tea.” → She said she liked tea. — При передаче речи после said в прошлом обычно происходит сдвиг времени: am/is → was, are → were, will → would, can → could. Местоимения меняются по смыслу.")
+        )),
+        StoryChapter("chapter_15", "Возвращение света", "Gerunds & Infinitives", "Ты находишь последнюю часть печати и возвращаешь артефакт в академию. Наставник просит рассказать, что тебе нравится и что ты планируешь делать дальше.", "После enjoy/avoid/finish — V-ing. После want/decide/hope — to + V1.", "I enjoy reading. I want to learn. — Мне нравится читать. Я хочу учиться.", listOf(
+            StoryQuestion("I enjoy ___ books.", "reading", listOf("to reading", "read"), "I enjoy reading books. — После enjoy/avoid/finish — V-ing. После want/decide/hope — to + V1."),
+            StoryQuestion("She wants ___ a spell.", "to learn", listOf("learning to", "learn"), "She wants to learn a spell. — После enjoy/avoid/finish — V-ing. После want/decide/hope — to + V1."),
+            StoryQuestion("They decided ___ early.", "to leave", listOf("leaving to", "leave"), "They decided to leave early. — После enjoy/avoid/finish — V-ing. После want/decide/hope — to + V1."),
+            StoryQuestion("He avoids ___ late.", "arriving", listOf("to arrive", "arrive"), "He avoids arriving late. — После enjoy/avoid/finish — V-ing. После want/decide/hope — to + V1."),
+            StoryQuestion("We finished ___ the room.", "cleaning", listOf("to cleaning", "clean"), "We finished cleaning the room. — После enjoy/avoid/finish — V-ing. После want/decide/hope — to + V1.")
+        ))
+    )
+    fun isUnlocked(index: Int, completed: Set<String>): Boolean = index in chapters.indices && chapters.take(index).all { it.id in completed }
+}
